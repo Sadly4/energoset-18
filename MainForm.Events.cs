@@ -13,6 +13,7 @@ namespace EnergoSet
             btnPay.Click += btnPay_Click;
             btnDisconnect.Click += btnDisconnect_Click;
             btnService.Click += btnService_Click;
+            tmrAnimation.Tick += tmrAnimation_Tick;
         }
     }
 }

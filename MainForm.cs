@@ -11,6 +11,7 @@ namespace EnergoSet
         public MainForm()
         {
             InitializeComponent();
+            animation = new ChargeAnimation(picHint, lblHint);
             BindEvents();
             UpdateConnectorList(0);
             UpdateSessionView();
@@ -65,7 +66,8 @@ namespace EnergoSet
                 return;
             }
 
-            RunAction(controller.StartCharging, "Учебная оплата подтверждена. Зарядка началась.");
+            if (RunAction(controller.StartCharging, "Учебная оплата подтверждена. Зарядка началась."))
+                tmrAnimation.Start();
         }
 
         private void btnDisconnect_Click(object sender, EventArgs e)
@@ -125,8 +127,7 @@ namespace EnergoSet
             }
 
             lblTotal.Text = Money(session?.Total ?? 0m);
-            lblProgress.Text = $"{session?.Percent ?? 0}%";
-            lblHint.Text = SessionHint(session);
+            UpdateProgress();
         }
 
         private static string SessionHint(ChargingSession session)
