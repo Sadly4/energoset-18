@@ -1,0 +1,18 @@
+namespace EnergoSet
+{
+    public partial class MainForm
+    {
+        private void BindEvents()
+        {
+            KeyPreview = true;
+            KeyDown += MainForm_KeyDown;
+            tbEnergy.KeyPress += tbEnergy_KeyPress;
+            btnConnect.Click += btnConnect_Click;
+            btnAdd.Click += btnAdd_Click;
+            btnRemove.Click += btnRemove_Click;
+            btnPay.Click += btnPay_Click;
+            btnDisconnect.Click += btnDisconnect_Click;
+            btnService.Click += btnService_Click;
+        }
+    }
+}

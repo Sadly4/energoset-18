@@ -11,6 +11,7 @@ namespace EnergoSet
         public MainForm()
         {
             InitializeComponent();
+            BindEvents();
             UpdateConnectorList(0);
             UpdateSessionView();
         }
