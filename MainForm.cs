@@ -7,6 +7,7 @@ namespace EnergoSet
     public partial class MainForm : Form
     {
         private readonly ChargingController controller = new ChargingController();
+        private readonly AudioNotifier audio = new AudioNotifier();
 
         public MainForm()
         {
@@ -68,7 +69,10 @@ namespace EnergoSet
             }
 
             if (RunAction(controller.StartCharging, "Учебная оплата подтверждена. Зарядка началась."))
+            {
+                audio.Play("charge-start.wav");
                 tmrAnimation.Start();
+            }
         }
 
         private void btnDisconnect_Click(object sender, EventArgs e)
@@ -162,6 +166,7 @@ namespace EnergoSet
         private void ShowError(string message)
         {
             SetStatus(message);
+            audio.Play("error.wav");
         }
     }
 }

@@ -17,6 +17,7 @@ namespace EnergoSet
             tmrAnimation.Stop();
             UpdateSessionView();
             SetStatus("Зарядка завершена. Отсоедините разъём.");
+            audio.Play("charge-complete.wav");
         }
 
         private void UpdateProgress()
@@ -36,6 +37,7 @@ namespace EnergoSet
             if (disposing)
             {
                 tmrAnimation.Dispose();
+                audio.Dispose();
                 if (picHint != null)
                 {
                     picHint.Image?.Dispose();
