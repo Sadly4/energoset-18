@@ -14,6 +14,10 @@ namespace EnergoSet
             btnDisconnect.Click += btnDisconnect_Click;
             btnService.Click += btnService_Click;
             tmrAnimation.Tick += tmrAnimation_Tick;
+            btnHelp.Click += btnHelp_Click;
+            btnTariffs.Click += btnTariffs_Click;
+            btnHistory.Click += btnHistory_Click;
+            btnCloseDocument.Click += btnCloseDocument_Click;
         }
     }
 }

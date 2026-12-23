@@ -12,6 +12,7 @@ namespace EnergoSet
         {
             InitializeComponent();
             animation = new ChargeAnimation(picHint, lblHint);
+            helpViewer = new HelpViewer(rtfDoc);
             BindEvents();
             UpdateConnectorList(0);
             UpdateSessionView();
