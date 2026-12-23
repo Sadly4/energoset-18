@@ -1,0 +1,35 @@
+digraph Algorithm {
+  graph [bgcolor="white", pad=.22, ranksep=.40, nodesep=.35, dpi=185, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", color="#88a8bb", fillcolor="#eef8fc", fontname="DejaVu Sans", fontsize=13, margin=".18,.11"];
+  edge [color="#496577", fontname="DejaVu Sans", fontsize=11, arrowsize=.75];
+  begin [shape=oval, label="Ожидание водителя"];
+  choose [label="Выбрать станцию"];
+  available [shape=diamond, label="Станция доступна?"];
+  reject [label="Показать причину отказа\nи подать сигнал ошибки"];
+  connect [label="Подключить разъём"];
+  quantity [label="Ввести 1–100 кВт·ч\nи добавить объём в заявку"];
+  valid [shape=diamond, label="Объём корректен?"];
+  confirm [shape=diamond, label="Подтверждена\nучебная оплата?"];
+  reset [label="Сохранить заявку для правки\nили отменить её по Esc"];
+  charge [label="Запустить таймер и подать сигнал старта"];
+  tick [label="Увеличить показание индикатора"];
+  done [shape=diamond, label="Достигнут\nвыбранный объём?"];
+  finish [label="Остановить таймер, записать сеанс\nи подать сигнал завершения"];
+  disconnect [label="Отключить разъём"];
+  end [shape=oval, label="Готовность к новому сеансу"];
+  begin -> choose -> available;
+  available -> connect [label="да"];
+  available -> reject [label="нет"];
+  reject -> choose;
+  connect -> quantity -> valid;
+  valid -> confirm [label="да"];
+  valid -> quantity [label="нет, исправить"];
+  confirm -> charge [label="да"];
+  confirm -> reset [label="нет"];
+  reset -> quantity [label="правка"];
+  reset -> end [label="отмена"];
+  charge -> tick -> done;
+  done -> tick [label="нет"];
+  done -> finish [label="да"];
+  finish -> disconnect -> end;
+}
